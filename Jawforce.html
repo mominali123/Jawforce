@@ -1,0 +1,1891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JAWFORCE – Train Your Jaw. Build Your Confidence.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --dark: #111111;
+    --card: #181818;
+    --border: #2a2a2a;
+    --red: #e8201a;
+    --red-dark: #b01510;
+    --red-glow: rgba(232,32,26,0.3);
+    --grey: #888888;
+    --light: #f0f0f0;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ─── NOISE TEXTURE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 5%;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 3px;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .logo span { color: var(--red); }
+
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--grey);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+
+  .nav-cta {
+    background: var(--red);
+    color: var(--white) !important;
+    padding: 10px 22px;
+    border-radius: 2px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .nav-cta:hover { background: var(--red-dark); transform: scale(1.03); }
+
+  /* ─── HERO ─── */
+  #home {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 100px 5% 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #home::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, var(--red-glow) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  #home::after {
+    content: 'JAWFORCE';
+    position: absolute;
+    bottom: -60px; left: -20px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(120px, 18vw, 220px);
+    color: rgba(255,255,255,0.025);
+    letter-spacing: 10px;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .hero-content { position: relative; z-index: 2; }
+
+  .hero-badge {
+    display: inline-block;
+    background: var(--red);
+    color: var(--white);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    padding: 6px 14px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    position: relative;
+    animation: pulseBadge 2s ease-in-out infinite;
+  }
+
+  @keyframes pulseBadge {
+    0%,100% { box-shadow: 0 0 0 0 var(--red-glow); }
+    50% { box-shadow: 0 0 20px 6px var(--red-glow); }
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(56px, 7vw, 96px);
+    line-height: 0.92;
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+    animation: slideUp 0.7s ease both;
+  }
+
+  .hero-title .red { color: var(--red); }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    color: #aaa;
+    max-width: 420px;
+    margin-bottom: 40px;
+    font-weight: 400;
+    animation: slideUp 0.7s 0.15s ease both;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    animation: slideUp 0.7s 0.3s ease both;
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background: var(--red);
+    color: var(--white);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 1rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 18px 40px;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.2s;
+    border: none; cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.12) 50%, transparent 70%);
+    transform: translateX(-100%);
+    transition: transform 0.4s;
+  }
+  .btn-primary:hover { background: #c91a14; transform: translateY(-2px); box-shadow: 0 8px 30px var(--red-glow); }
+  .btn-primary:hover::after { transform: translateX(100%); }
+
+  .btn-secondary {
+    display: inline-block;
+    background: transparent;
+    color: var(--white);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 18px 36px;
+    text-decoration: none;
+    border: 1.5px solid var(--border);
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--white); }
+
+  .hero-stats {
+    display: flex;
+    gap: 36px;
+    margin-top: 52px;
+    padding-top: 36px;
+    border-top: 1px solid var(--border);
+    animation: slideUp 0.7s 0.45s ease both;
+  }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.4rem;
+    line-height: 1;
+    color: var(--white);
+  }
+  .stat-num span { color: var(--red); }
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--grey);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-top: 4px;
+  }
+
+  /* Hero visual */
+  .hero-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+    animation: fadeIn 1s 0.3s ease both;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .product-showcase {
+    width: 420px;
+    height: 480px;
+    background: linear-gradient(145deg, #1c1c1c, #111);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .product-showcase::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 260px; height: 260px;
+    background: radial-gradient(circle, var(--red-glow) 0%, transparent 70%);
+  }
+
+  .jaw-icon {
+    font-size: 110px;
+    filter: drop-shadow(0 0 30px var(--red-glow));
+    animation: float 3s ease-in-out infinite;
+    position: relative;
+    z-index: 1;
+  }
+
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+  }
+
+  .product-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 4px;
+    margin-top: 20px;
+    color: var(--white);
+    z-index: 1;
+  }
+
+  .product-tag {
+    font-size: 0.75rem;
+    color: var(--grey);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 6px;
+    z-index: 1;
+  }
+
+
+
+  /* ─── SECTIONS COMMON ─── */
+  section { padding: 100px 5%; }
+
+  .section-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 0.75rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 5vw, 64px);
+    letter-spacing: 1px;
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .section-sub {
+    color: var(--grey);
+    font-size: 1rem;
+    max-width: 500px;
+  }
+
+  /* ─── TICKER ─── */
+  .ticker {
+    background: var(--red);
+    padding: 14px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .ticker-inner {
+    display: inline-block;
+    animation: ticker 20s linear infinite;
+  }
+
+  .ticker-item {
+    display: inline-block;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 3px;
+    margin: 0 40px;
+  }
+
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ─── BENEFITS ─── */
+  #benefits { background: var(--dark); }
+
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    margin-top: 60px;
+  }
+
+  .benefit-card {
+    background: var(--card);
+    padding: 40px 32px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+
+  .benefit-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--red);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .benefit-card:hover { background: #1e1e1e; }
+  .benefit-card:hover::before { transform: scaleX(1); }
+
+  .benefit-icon {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .benefit-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .benefit-desc { color: var(--grey); font-size: 0.9rem; line-height: 1.6; }
+
+  /* ─── HOW IT WORKS ─── */
+  #how-it-works { position: relative; overflow: hidden; }
+
+  #how-it-works::before {
+    content: '';
+    position: absolute;
+    left: -100px; top: 50%;
+    transform: translateY(-50%);
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, var(--red-glow) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .steps-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    margin-top: 60px;
+  }
+
+  .steps { display: flex; flex-direction: column; gap: 0; }
+
+  .step {
+    display: flex;
+    gap: 28px;
+    align-items: flex-start;
+    padding: 32px 0;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+
+  .step:last-child { border-bottom: none; }
+
+  .step-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    line-height: 1;
+    color: var(--red);
+    min-width: 52px;
+    opacity: 0.8;
+  }
+
+  .step-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .step-desc { color: var(--grey); font-size: 0.9rem; }
+
+  .how-visual {
+    background: linear-gradient(145deg, #1a1a1a, #0f0f0f);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .how-visual::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--red-glow) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .big-icon {
+    font-size: 120px;
+    animation: jawPulse 1.5s ease-in-out infinite;
+    display: block;
+    position: relative;
+    z-index: 1;
+  }
+
+  @keyframes jawPulse {
+    0%,100% { transform: scaleY(1); }
+    50% { transform: scaleY(0.88); }
+  }
+
+  .how-tagline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 3px;
+    margin-top: 20px;
+    z-index: 1;
+    position: relative;
+  }
+
+  /* ─── TRANSFORMATION ─── */
+  #transformation { background: var(--dark); }
+
+  .transform-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 60px;
+  }
+
+  .transform-card {
+    background: var(--card);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .transform-image {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: linear-gradient(180deg, #222 0%, #111 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .before-after-label {
+    position: absolute;
+    top: 16px; left: 16px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border-radius: 2px;
+  }
+
+  .label-before { background: #333; color: #aaa; }
+  .label-after { background: var(--red); color: var(--white); }
+
+  .avatar-icon { font-size: 80px; }
+
+  .weeks-badge {
+    position: absolute;
+    bottom: 16px; right: 16px;
+    background: var(--red);
+    color: var(--white);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    padding: 6px 12px;
+    border-radius: 2px;
+  }
+
+  .transform-info {
+    padding: 24px;
+  }
+
+  .t-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .t-detail { color: var(--grey); font-size: 0.85rem; }
+
+  .stars { color: var(--red); font-size: 0.9rem; margin-top: 8px; }
+
+  /* ─── SOCIAL PROOF ─── */
+  #reviews { overflow: hidden; position: relative; }
+
+  .reviews-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 60px;
+  }
+
+  .rating-big {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .rating-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    line-height: 1;
+    color: var(--white);
+  }
+
+  .rating-stars {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .star-row { color: var(--red); font-size: 1.5rem; }
+  .rating-count { color: var(--grey); font-size: 0.85rem; margin-top: 6px; }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .review-card {
+    background: var(--card);
+    padding: 32px;
+    position: relative;
+    transition: transform 0.2s;
+  }
+
+  .review-card:hover { transform: translateY(-4px); z-index: 2; }
+
+  .review-quote {
+    font-size: 2.5rem;
+    color: var(--red);
+    line-height: 1;
+    margin-bottom: 12px;
+    font-family: Georgia, serif;
+  }
+
+  .review-text {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: #ccc;
+    margin-bottom: 20px;
+  }
+
+  .review-author {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  .author-avatar {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: var(--red);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+  }
+
+  .author-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .author-verified { color: var(--grey); font-size: 0.75rem; }
+
+  .review-stars { color: var(--red); font-size: 0.85rem; margin-bottom: 12px; }
+
+  /* ─── PRODUCT PAGE ─── */
+  #product { background: var(--dark); }
+
+  .product-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+    margin-top: 60px;
+  }
+
+  .product-images {
+    position: sticky;
+    top: 100px;
+  }
+
+  .main-image {
+    background: linear-gradient(145deg, #1e1e1e, #111);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 160px;
+    margin-bottom: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .main-image::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 70% 30%, var(--red-glow), transparent 60%);
+  }
+
+  .thumb-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+
+  .thumb {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .thumb:hover, .thumb.active { border-color: var(--red); }
+
+  .product-info {}
+
+  .product-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 4vw, 52px);
+    letter-spacing: 1px;
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+
+  .product-price-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .price-current {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem;
+    color: var(--white);
+  }
+
+  .price-old {
+    font-size: 1.3rem;
+    color: var(--grey);
+    text-decoration: line-through;
+  }
+
+  .price-save {
+    background: var(--red);
+    color: var(--white);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    padding: 4px 10px;
+  }
+
+
+
+  .qty-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .qty-control {
+    display: flex;
+    align-items: center;
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .qty-btn {
+    width: 44px; height: 44px;
+    background: var(--card);
+    border: none;
+    color: var(--white);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .qty-btn:hover { background: #222; }
+
+  .qty-val {
+    width: 50px;
+    text-align: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    background: transparent;
+    border: none;
+    color: var(--white);
+  }
+
+  .stock-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #22c55e;
+  }
+
+  .stock-badge::before {
+    content: '';
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #22c55e;
+    animation: blink 1.5s ease-in-out infinite;
+  }
+
+  @keyframes blink {
+    0%,100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .btn-order {
+    width: 100%;
+    background: var(--red);
+    color: var(--white);
+    border: none;
+    padding: 20px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 4px;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s;
+    margin-bottom: 12px;
+  }
+  .btn-order:hover { background: var(--red-dark); transform: translateY(-2px); box-shadow: 0 8px 30px var(--red-glow); }
+
+  .btn-whatsapp {
+    width: 100%;
+    background: #25d366;
+    color: var(--white);
+    border: none;
+    padding: 16px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    text-decoration: none;
+  }
+  .btn-whatsapp:hover { background: #1da851; }
+
+  .trust-row {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    color: var(--grey);
+  }
+  .trust-icon { font-size: 1rem; }
+
+  /* Product features */
+  .features-list {
+    margin-top: 32px;
+    border-top: 1px solid var(--border);
+    padding-top: 28px;
+  }
+
+  .feature-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
+  }
+
+  .feature-icon { color: var(--red); font-size: 1.1rem; }
+
+  /* ─── FAQ ─── */
+  #faq { background: var(--black); }
+
+  .faq-wrapper {
+    max-width: 740px;
+    margin: 60px auto 0;
+  }
+
+  .faq-item {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .faq-q {
+    width: 100%;
+    background: none;
+    border: none;
+    color: var(--white);
+    text-align: left;
+    padding: 24px 0;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: color 0.2s;
+  }
+  .faq-q:hover { color: var(--red); }
+
+  .faq-arrow {
+    color: var(--red);
+    font-size: 1.2rem;
+    transition: transform 0.3s;
+    flex-shrink: 0;
+  }
+
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s;
+    color: var(--grey);
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  .faq-a.open {
+    max-height: 300px;
+    padding-bottom: 20px;
+  }
+
+  .faq-arrow.open { transform: rotate(45deg); }
+
+  /* ─── ABOUT ─── */
+  #about {
+    background: var(--dark);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #about::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, var(--red-glow) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .about-inner { max-width: 700px; margin: 0 auto; position: relative; z-index: 1; }
+
+  .about-icon {
+    font-size: 60px;
+    display: block;
+    margin-bottom: 24px;
+  }
+
+  .about-text {
+    color: var(--grey);
+    font-size: 1.05rem;
+    line-height: 1.8;
+    margin-bottom: 40px;
+  }
+
+  .values-row {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .value-item {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--red);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* ─── CHECKOUT ─── */
+  #checkout { background: var(--black); }
+
+  .checkout-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    margin-top: 60px;
+  }
+
+  .form-group { margin-bottom: 20px; }
+
+  .form-label {
+    display: block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--grey);
+    margin-bottom: 8px;
+  }
+
+  .form-input {
+    width: 100%;
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    color: var(--white);
+    padding: 14px 18px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.95rem;
+    border-radius: 4px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-input:focus { border-color: var(--red); }
+  .form-input::placeholder { color: #444; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .payment-option {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 20px;
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: var(--card);
+  }
+  .payment-option.selected { border-color: var(--red); background: rgba(232,32,26,0.06); }
+  .payment-option input { accent-color: var(--red); }
+  .payment-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .payment-sub { font-size: 0.75rem; color: var(--grey); }
+
+  .cod-badge {
+    background: var(--red);
+    color: var(--white);
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 3px 8px;
+    margin-left: auto;
+  }
+
+  .order-summary {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 36px;
+    position: sticky;
+    top: 100px;
+  }
+
+  .summary-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .summary-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
+  }
+
+  .summary-item:last-of-type { border-bottom: none; }
+
+  .summary-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 20px;
+    margin-top: 8px;
+    border-top: 2px solid var(--red);
+  }
+
+  .total-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .total-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    color: var(--red);
+  }
+
+  .trust-badges-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  .badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.72rem;
+    color: var(--grey);
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+  }
+
+  /* ─── CONTACT ─── */
+  #contact { background: var(--dark); text-align: center; }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 60px;
+  }
+
+  .contact-card {
+    background: var(--card);
+    padding: 48px 36px;
+    transition: background 0.3s;
+  }
+  .contact-card:hover { background: #1e1e1e; }
+
+  .contact-icon { font-size: 2.5rem; margin-bottom: 20px; display: block; }
+
+  .contact-type {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+
+  .contact-val {
+    color: var(--grey);
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .contact-val:hover { color: var(--red); }
+
+  .contact-badge {
+    display: inline-block;
+    background: var(--red);
+    color: var(--white);
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 8px;
+    margin-top: 10px;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--black);
+    border-top: 1px solid var(--border);
+    padding: 48px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 3px;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .footer-logo span { color: var(--red); }
+
+  .footer-copy { color: var(--grey); font-size: 0.8rem; }
+
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a {
+    color: var(--grey);
+    font-size: 0.8rem;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--white); }
+
+  /* ─── URGENCY BAR ─── */
+  .urgency-bar {
+    background: linear-gradient(90deg, #1a0000, var(--red), #1a0000);
+    padding: 12px;
+    text-align: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    animation: urgencyPulse 3s ease-in-out infinite;
+  }
+
+  @keyframes urgencyPulse {
+    0%,100% { opacity: 1; }
+    50% { opacity: 0.85; }
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    #home { grid-template-columns: 1fr; padding-top: 120px; text-align: center; }
+    .hero-stats { justify-content: center; }
+    .hero-buttons { justify-content: center; }
+    .hero-sub { margin: 0 auto 40px; }
+    .hero-visual { margin-top: 40px; }
+    .product-showcase { width: 100%; max-width: 360px; height: 360px; }
+    .benefits-grid { grid-template-columns: 1fr 1fr; }
+    .steps-wrapper { grid-template-columns: 1fr; }
+    .transform-grid { grid-template-columns: 1fr; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .product-layout { grid-template-columns: 1fr; }
+    .checkout-layout { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .reviews-header { flex-direction: column; gap: 20px; align-items: flex-start; }
+    nav .nav-links { display: none; }
+  }
+
+  @media (max-width: 500px) {
+    .benefits-grid { grid-template-columns: 1fr; }
+    .hero-stats { flex-direction: column; gap: 20px; }
+  }
+
+  /* Active state handling */
+  .page-section { display: none; }
+  .page-section.active { display: block; }
+</style>
+</head>
+<body>
+
+<!-- URGENCY BAR -->
+<div class="urgency-bar">
+  🔥 Limited Stock — Free Shipping on Orders Above Rs. 2,999 &nbsp;|&nbsp; Cash on Delivery Available Nationwide
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo" onclick="showPage('home')">JAW<span>FORCE</span></a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('home')">Home</a></li>
+    <li><a href="#" onclick="showPage('product')">Shop</a></li>
+    <li><a href="#" onclick="showPage('about')">About</a></li>
+    <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+    <li><a href="https://wa.me/923102949237?text=Hi! I want to order JawForce Pro." target="_blank" class="nav-cta">Order on WhatsApp</a></li>
+  </ul>
+  <a href="https://wa.me/923102949237?text=Hi! I want to order JawForce Pro." target="_blank" class="nav-cta" style="display:none" id="mob-cta">Order on WhatsApp</a>
+</nav>
+
+<!-- ═══════════════════════════════════════════════
+     HOME PAGE
+═══════════════════════════════════════════════ -->
+<div id="page-home" class="page-section active">
+
+  <!-- HERO -->
+  <section id="home">
+    <div class="hero-content">
+      <div class="hero-badge">🔥 Viral Fitness Gadget — As Seen on TikTok</div>
+      <h1 class="hero-title">Train Your <span class="red">Jaw.</span><br>Build Your<br>Confidence.</h1>
+      <p class="hero-sub">Strengthen your jaw muscles anytime, anywhere. The simple daily workout that delivers visible results in weeks.</p>
+      <div class="hero-buttons">
+        <a href="https://wa.me/923102949237?text=Hi! I want to order JawForce Pro. Please tell me more." target="_blank" class="btn-primary">📱 Order on WhatsApp</a>
+        <a href="#" class="btn-secondary" onclick="showPage('product')">See Product →</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">50<span>K+</span></div>
+          <div class="stat-label">Happy Users</div>
+        </div>
+        <div>
+          <div class="stat-num">4<span>.9</span></div>
+          <div class="stat-label">Star Rating</div>
+        </div>
+        <div>
+          <div class="stat-num">10<span>–15</span></div>
+          <div class="stat-label">Mins Daily</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="product-showcase">
+        <div class="jaw-icon">🦷</div>
+        <div class="product-label">JAWFORCE PRO</div>
+        <div class="product-tag">Silicone Jaw Exerciser</div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-inner">
+      <span class="ticker-item">💪 SHARPER JAWLINE</span>
+      <span class="ticker-item">🔥 REDUCE DOUBLE CHIN</span>
+      <span class="ticker-item">⚡ 10 MIN DAILY WORKOUT</span>
+      <span class="ticker-item">🎯 SHARPER JAWLINE IN WEEKS</span>
+      <span class="ticker-item">🇵🇰 CASH ON DELIVERY</span>
+      <span class="ticker-item">✅ 50,000+ USERS</span>
+      <span class="ticker-item">💪 SHARPER JAWLINE</span>
+      <span class="ticker-item">🔥 REDUCE DOUBLE CHIN</span>
+      <span class="ticker-item">⚡ 10 MIN DAILY WORKOUT</span>
+      <span class="ticker-item">🎯 SHARPER JAWLINE IN WEEKS</span>
+      <span class="ticker-item">🇵🇰 CASH ON DELIVERY</span>
+      <span class="ticker-item">✅ 50,000+ USERS</span>
+    </div>
+  </div>
+
+  <!-- BENEFITS -->
+  <section id="benefits">
+    <div style="text-align:center">
+      <div class="section-tag">Why JawForce</div>
+      <h2 class="section-title">THE FACE GYM<br>YOU NEVER HAD</h2>
+    </div>
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <span class="benefit-icon">💪</span>
+        <div class="benefit-title">Strengthens Jaw Muscles</div>
+        <p class="benefit-desc">Targets masseter muscles just like a gym targets biceps. Consistent resistance training builds definition fast.</p>
+      </div>
+      <div class="benefit-card">
+        <span class="benefit-icon">🔥</span>
+        <div class="benefit-title">Reduces Double Chin</div>
+        <p class="benefit-desc">Daily use engages submental muscles, helping tighten and tone the area beneath your chin over time.</p>
+      </div>
+      <div class="benefit-card">
+        <span class="benefit-icon">⚡</span>
+        <div class="benefit-title">10–15 Min Daily</div>
+        <p class="benefit-desc">No gym required. No schedule changes. Use while watching TV, commuting, or working out. Effortless habit.</p>
+      </div>
+      <div class="benefit-card">
+        <span class="benefit-icon">🎯</span>
+        <div class="benefit-title">Works for Everyone</div>
+        <p class="benefit-desc">Whether you're a gym bro or just starting out — JawForce is simple, safe, and effective for all fitness levels.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how-it-works">
+    <div>
+      <div class="section-tag">The Science</div>
+      <h2 class="section-title">GYM FOR<br>YOUR FACE</h2>
+    </div>
+    <div class="steps-wrapper">
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">01</div>
+          <div>
+            <div class="step-title">Place & Bite</div>
+            <p class="step-desc">Insert JawForce between your back molars. Make sure it's seated comfortably before you begin.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <div>
+            <div class="step-title">Bite & Release Motion</div>
+            <p class="step-desc">Perform controlled bite-and-release reps. The silicone forces your jaw muscles to work hard — just like a dumbbell for your face.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <div>
+            <div class="step-title">10–15 Minutes Daily</div>
+            <p class="step-desc">Train consistently every day. Muscles grow through repetition. Expect visible changes in 4–8 weeks of daily use.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">04</div>
+          <div>
+            <div class="step-title">Stay Consistent</div>
+            <p class="step-desc">Train every day for best results. Muscles respond to repetition. Daily use for 4–8 weeks delivers visible jaw definition.</p>
+          </div>
+        </div>
+      </div>
+      <div class="how-visual">
+        <span class="big-icon">🦷</span>
+        <div class="how-tagline">BITE. RELEASE. REPEAT.</div>
+        <p style="color:var(--grey);font-size:0.85rem;margin-top:12px;">Progressive resistance training<br>for your facial muscles.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRANSFORMATION -->
+  <section id="transformation">
+    <div style="text-align:center">
+      <div class="section-tag">Real Results</div>
+      <h2 class="section-title">THE TRANSFORMATION<br>IS REAL</h2>
+      <p class="section-sub" style="margin:0 auto">Thousands of users have already transformed their jawline. Here are just a few.</p>
+    </div>
+    <div class="transform-grid">
+      <div class="transform-card">
+        <div class="transform-image" style="background:linear-gradient(180deg,#1a1a1a,#0d0d0d)">
+          <span class="before-after-label label-before">Before</span>
+          <span class="avatar-icon">😐</span>
+          <span class="weeks-badge">Week 0</span>
+        </div>
+        <div class="transform-info">
+          <div class="t-name">Ali Hassan</div>
+          <div class="t-detail">Age 22 · Karachi</div>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+      <div class="transform-card">
+        <div class="transform-image" style="background:linear-gradient(180deg,#1e0000,#0d0d0d)">
+          <span class="before-after-label label-after">After</span>
+          <span class="avatar-icon">😎</span>
+          <span class="weeks-badge">Week 6</span>
+        </div>
+        <div class="transform-info">
+          <div class="t-name">Ali Hassan</div>
+          <div class="t-detail">"My jawline is sharper than ever!"</div>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+      <div class="transform-card">
+        <div class="transform-image" style="background:linear-gradient(180deg,#1a0000,#111)">
+          <span class="before-after-label label-after">After 8 Weeks</span>
+          <span class="avatar-icon">💪</span>
+          <span class="weeks-badge">Week 8</span>
+        </div>
+        <div class="transform-info">
+          <div class="t-name">Usman Malik</div>
+          <div class="t-detail">Age 26 · Lahore · "Double chin gone!"</div>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews" style="background:var(--dark)">
+    <div class="reviews-header">
+      <div>
+        <div class="section-tag">Social Proof</div>
+        <h2 class="section-title">WHAT PEOPLE<br>ARE SAYING</h2>
+      </div>
+      <div class="rating-big">
+        <div class="rating-num">4.9</div>
+        <div class="rating-stars">
+          <div class="star-row">★★★★★</div>
+          <div class="rating-count">Based on 2,847 reviews</div>
+        </div>
+      </div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-quote">"</div>
+        <p class="review-text">My jawline looks completely different after 6 weeks. People at the gym keep asking what I'm doing differently. Best Rs. 1,500 I've ever spent.</p>
+        <div class="review-author">
+          <div class="author-avatar">A</div>
+          <div>
+            <div class="author-name">Ahmed R.</div>
+            <div class="author-verified">✓ Verified Purchase · Lahore</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-quote">"</div>
+        <p class="review-text">I was skeptical at first. Tried it for a month and my double chin literally reduced. It's like a workout for your face. Highly recommend to anyone wanting a sharper jawline.</p>
+        <div class="review-author">
+          <div class="author-avatar">Z</div>
+          <div>
+            <div class="author-name">Zaid K.</div>
+            <div class="author-verified">✓ Verified Purchase · Karachi</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-quote">"</div>
+        <p class="review-text">Bro this actually works. Used it for 2 months consistently. Jaw looks way more defined in photos. The COD option made it easy to order too.</p>
+        <div class="review-author">
+          <div class="author-avatar">H</div>
+          <div>
+            <div class="author-name">Hamza T.</div>
+            <div class="author-verified">✓ Verified Purchase · Islamabad</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:48px">
+      <a href="https://wa.me/923102949237?text=Hi! I want to order JawForce Pro. Cash on Delivery please." target="_blank" class="btn-primary">📱 Order on WhatsApp — Cash on Delivery</a>
+    </div>
+  </section>
+
+</div><!-- /page-home -->
+
+
+<!-- ═══════════════════════════════════════════════
+     PRODUCT PAGE
+═══════════════════════════════════════════════ -->
+<div id="page-product" class="page-section" style="padding-top:80px">
+
+  <section id="product">
+    <div class="section-tag">Shop</div>
+    <div class="product-layout">
+
+      <!-- Images -->
+      <div class="product-images">
+        <div class="main-image">🦷</div>
+        <div class="thumb-row">
+          <div class="thumb active">🦷</div>
+          <div class="thumb">⚙️</div>
+          <div class="thumb">💪</div>
+          <div class="thumb">📦</div>
+        </div>
+      </div>
+
+      <!-- Info -->
+      <div class="product-info">
+        <div class="section-tag" style="margin-bottom:8px">JAWFORCE PRO</div>
+        <h1 class="product-name">Silicone Jaw<br>Exerciser</h1>
+
+        <div class="product-price-row">
+          <div class="price-current">Rs. 450</div>
+          <div class="price-old">Rs. 750</div>
+          <div class="price-save">SAVE 40%</div>
+        </div>
+
+        <div class="review-stars" style="margin-bottom:20px;font-size:1rem">★★★★★ <span style="color:var(--grey);font-size:0.85rem">4.9 (2,847 reviews)</span></div>
+
+        <div class="qty-row">
+          <div class="variant-label" style="margin:0">Quantity</div>
+          <div class="qty-control">
+            <button class="qty-btn" onclick="changeQty(-1)">−</button>
+            <input type="text" class="qty-val" id="qty" value="1" readonly>
+            <button class="qty-btn" onclick="changeQty(1)">+</button>
+          </div>
+          <div class="stock-badge">In Stock</div>
+        </div>
+
+        <a href="https://wa.me/923102949237?text=Hi! I want to order JawForce Pro. Cash on Delivery please." target="_blank" class="btn-order" style="display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none">📱 ORDER NOW ON WHATSAPP</a>
+        <a href="https://wa.me/923102949237?text=Hi! I want to order JawForce Pro. Cash on Delivery please." target="_blank" class="btn-whatsapp">
+          📱 Tap to Chat & Order
+        </a>
+
+        <div class="trust-row">
+          <div class="trust-item"><span class="trust-icon">🚚</span> Free Delivery above Rs.2,999</div>
+          <div class="trust-item"><span class="trust-icon">💵</span> Cash on Delivery</div>
+          <div class="trust-item"><span class="trust-icon">🔒</span> Secure Checkout</div>
+          <div class="trust-item"><span class="trust-icon">↩️</span> 7-Day Returns</div>
+        </div>
+
+        <div class="features-list">
+          <div class="feature-row"><span class="feature-icon">✓</span> 100% Food-Grade Silicone — Safe & BPA-Free</div>
+          <div class="feature-row"><span class="feature-icon">✓</span> Portable — Use Anywhere, Anytime</div>
+          <div class="feature-row"><span class="feature-icon">✓</span> Easy to Clean — Rinse & Reuse</div>
+          <div class="feature-row"><span class="feature-icon">✓</span> Visible Results in 4–8 Weeks</div>
+          <div class="feature-row"><span class="feature-icon">✓</span> No Gym Required</div>
+        </div>
+
+        <div style="margin-top:32px">
+          <div class="section-tag" style="margin-bottom:20px">How to Use</div>
+          <p style="color:var(--grey);font-size:0.9rem;line-height:1.8">
+            1. Place between back molars<br>
+            2. Perform controlled bite-and-release reps<br>
+            3. Train 10–15 minutes daily<br>
+            4. Rinse with water after each use<br>
+            5. Stay consistent for best results
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div style="text-align:center">
+      <div class="section-tag">Got Questions?</div>
+      <h2 class="section-title">FREQUENTLY ASKED</h2>
+    </div>
+    <div class="faq-wrapper">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Is JawForce safe to use? <span class="faq-arrow">+</span>
+        </button>
+        <div class="faq-a">Yes. JawForce is made from 100% food-grade, BPA-free silicone — the same material used in dental products. Start slowly and avoid overuse. If you have jaw issues (TMJ), consult a doctor first.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          How long until I see results? <span class="faq-arrow">+</span>
+        </button>
+        <div class="faq-a">Most users notice improved muscle tone within 4–6 weeks of daily consistent use. More dramatic transformations typically occur at the 8–12 week mark. Results depend on diet, body fat, genetics, and consistency.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          How do I use it correctly? <span class="faq-arrow">+</span>
+        </button>
+        <div class="faq-a">Place JawForce between your back molars and perform controlled bite-and-release repetitions. Train for 10–15 minutes daily. Rinse with water after each session and store in a clean place.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Does it work for everyone? <span class="faq-arrow">+</span>
+        </button>
+        <div class="faq-a">JawForce works for anyone with jaw muscles — which is everyone! However, results vary based on starting point, body fat, and consistency. Those with higher body fat may need to combine with diet changes for more visible results.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Do you offer Cash on Delivery? <span class="faq-arrow">+</span>
+        </button>
+        <div class="faq-a">Yes! We offer Cash on Delivery (COD) across all major cities in Pakistan including Karachi, Lahore, Islamabad, Rawalpindi, Faisalabad, Peshawar, and more. Pay when you receive your order.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          How do I clean it? <span class="faq-arrow">+</span>
+        </button>
+        <div class="faq-a">Simply rinse with clean water and mild soap after each use. Allow to air dry. Do not boil or place in dishwasher. Store in the included pouch when not in use.</div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /page-product -->
+
+
+<!-- ═══════════════════════════════════════════════
+     ABOUT PAGE
+═══════════════════════════════════════════════ -->
+<div id="page-about" class="page-section" style="padding-top:80px">
+  <section id="about">
+    <div class="about-inner">
+      <div class="section-tag">Our Story</div>
+      <h2 class="section-title">BUILT FOR<br>THE GRIND</h2>
+      <span class="about-icon">💪</span>
+      <p class="about-text">
+        JawForce was born from a simple frustration: gym tools exist for every muscle group <em>except</em> your face. 
+        We're a team of fitness enthusiasts who believed the jawline deserved the same dedication as any other muscle — 
+        and that improving confidence through simple, effective tools should be accessible to everyone.
+      </p>
+      <p class="about-text">
+        We help people improve confidence through <strong>simple fitness tools</strong> that actually work. 
+        No gimmicks. No subscriptions. Just a tool you use daily that delivers real, visible results.
+      </p>
+      <p class="about-text">
+        Today, over 50,000 users across Pakistan and beyond have added JawForce to their daily routine. 
+        Join the movement.
+      </p>
+      <div class="values-row">
+        <div class="value-item">⚡ Results-Driven</div>
+        <div class="value-item">🔒 Quality First</div>
+        <div class="value-item">🇵🇰 Made for Pakistan</div>
+        <div class="value-item">💪 Community</div>
+      </div>
+      <div style="margin-top:48px">
+        <a href="https://wa.me/923102949237?text=Hi! I want to order JawForce Pro." target="_blank" class="btn-primary">📱 Order on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════
+     CONTACT PAGE
+═══════════════════════════════════════════════ -->
+<div id="page-contact" class="page-section" style="padding-top:80px">
+  <section id="contact">
+    <div class="section-tag">Get in Touch</div>
+    <h2 class="section-title">WE'RE HERE<br>FOR YOU</h2>
+    <p class="section-sub" style="margin:12px auto 0">Questions? Orders? We respond fast. WhatsApp is the fastest way to reach us.</p>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <span class="contact-icon">📱</span>
+        <div class="contact-type">WhatsApp</div>
+        <a href="https://wa.me/923102949237" target="_blank" class="contact-val">+92 310 2949237</a>
+        <div><span class="contact-badge">⚡ Fastest Response</span></div>
+        <div style="margin-top:16px">
+          <a href="https://wa.me/923102949237?text=Hi! I have a question about JawForce" target="_blank" class="btn-whatsapp" style="display:inline-flex;width:auto;padding:12px 24px">
+            Message Us Now
+          </a>
+        </div>
+      </div>
+      <div class="contact-card">
+        <span class="contact-icon">📧</span>
+        <div class="contact-type">Email</div>
+        <a href="mailto:support@jawforce.pk" class="contact-val">support@jawforce.pk</a>
+        <div><span class="contact-badge" style="background:#333;color:#aaa">24–48 hour reply</span></div>
+      </div>
+      <div class="contact-card">
+        <span class="contact-icon">🕐</span>
+        <div class="contact-type">Hours</div>
+        <div class="contact-val">Mon–Sat: 10AM – 8PM<br>Sunday: 12PM – 6PM</div>
+        <div><span class="contact-badge">Pakistan Standard Time</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════
+     ORDER PAGE — WHATSAPP ONLY
+═══════════════════════════════════════════════ -->
+<div id="page-checkout" class="page-section" style="padding-top:80px">
+  <section id="checkout" style="min-height:80vh;display:flex;align-items:center;justify-content:center">
+    <div style="max-width:560px;width:100%;text-align:center">
+      <div class="section-tag">Ready to Order?</div>
+      <h2 class="section-title">ORDER VIA<br>WHATSAPP</h2>
+      <p style="color:var(--grey);margin:16px auto 40px;font-size:1rem;max-width:420px">
+        Just tap the button below — tell us your name, city, and address. We'll confirm your Cash on Delivery order instantly.
+      </p>
+
+      <!-- Big WhatsApp CTA -->
+      <a href="https://wa.me/923102949237?text=Hi! I want to order JawForce Pro (Cash on Delivery). Here are my details:%0AName: %0APhone: %0ACity: %0AAddress: " target="_blank"
+        style="display:flex;align-items:center;justify-content:center;gap:14px;background:#25d366;color:#fff;text-decoration:none;padding:24px 40px;border-radius:4px;font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:3px;margin-bottom:16px;transition:background 0.2s;box-shadow:0 8px 40px rgba(37,211,102,0.3)"
+        onmouseover="this.style.background='#1da851'" onmouseout="this.style.background='#25d366'">
+        📱 TAP TO ORDER ON WHATSAPP
+      </a>
+      <p style="color:var(--grey);font-size:0.8rem;margin-bottom:40px">Opens WhatsApp with a pre-filled order message</p>
+
+      <!-- What to include -->
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:32px;text-align:left;margin-bottom:32px">
+        <div class="section-tag" style="margin-bottom:16px">What to include in your message</div>
+        <div class="feature-row"><span class="feature-icon">👤</span> Your Full Name</div>
+        <div class="feature-row"><span class="feature-icon">📞</span> Phone Number</div>
+        <div class="feature-row"><span class="feature-icon">🏙️</span> City</div>
+        <div class="feature-row" style="border:none"><span class="feature-icon">🏠</span> Complete Address</div>
+      </div>
+
+      <!-- Trust badges -->
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <div class="badge">💵 Cash on Delivery</div>
+        <div class="badge">🚚 Nationwide Shipping</div>
+        <div class="badge">⚡ Fast Confirmation</div>
+        <div class="badge">↩️ Easy Returns</div>
+      </div>
+    </div>
+  </section>
+</div><!-- /page-checkout -->
+
+
+<!-- SUCCESS MODAL - not used anymore but kept as fallback -->
+<div id="success-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:9000;align-items:center;justify-content:center;flex-direction:column">
+  <div style="background:var(--card);border:1px solid #25d366;border-radius:8px;padding:60px;max-width:480px;text-align:center">
+    <div style="font-size:4rem;margin-bottom:20px">📱</div>
+    <h2 style="font-family:'Bebas Neue',sans-serif;font-size:2.5rem;letter-spacing:2px;margin-bottom:12px">ORDER ON WHATSAPP</h2>
+    <p style="color:var(--grey);margin-bottom:28px">Tap below to open WhatsApp and place your Cash on Delivery order instantly.</p>
+    <a href="https://wa.me/923102949237?text=Hi! I want to order JawForce Pro. Cash on Delivery please." target="_blank" class="btn-whatsapp" style="display:flex;justify-content:center">📱 Open WhatsApp Now</a>
+  </div>
+</div>
+
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="footer-logo" onclick="showPage('home')">JAW<span>FORCE</span></a>
+  <div class="footer-copy">© 2024 JawForce Pakistan. All Rights Reserved.</div>
+  <div class="footer-links">
+    <a href="#" onclick="showPage('home')">Home</a>
+    <a href="#" onclick="showPage('product')">Shop</a>
+    <a href="#" onclick="showPage('about')">About</a>
+    <a href="#" onclick="showPage('contact')">Contact</a>
+  </div>
+</footer>
+
+
+<script>
+  // PAGE NAVIGATION
+  function showPage(page) {
+    document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+    const el = document.getElementById('page-' + page);
+    if (el) {
+      el.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+
+// QTY CONTROL
+  function changeQty(d) {
+    const el = document.getElementById('qty');
+    let v = parseInt(el.value) + d;
+    if (v < 1) v = 1;
+    if (v > 10) v = 10;
+    el.value = v;
+  }
+
+  // FAQ TOGGLE
+  function toggleFaq(btn) {
+    const answer = btn.nextElementSibling;
+    const arrow = btn.querySelector('.faq-arrow');
+    const isOpen = answer.classList.contains('open');
+    document.querySelectorAll('.faq-a').forEach(a => a.classList.remove('open'));
+    document.querySelectorAll('.faq-arrow').forEach(a => a.classList.remove('open'));
+    if (!isOpen) {
+      answer.classList.add('open');
+      arrow.classList.add('open');
+    }
+  }
+
+  // ORDER
+  function placeOrder() {
+    document.getElementById('success-modal').style.display = 'flex';
+  }
+
+  // COUNTDOWN TIMER
+  let totalSeconds = 14 * 60 + 32;
+  setInterval(() => {
+    if (totalSeconds <= 0) totalSeconds = 14 * 60 + 32;
+    totalSeconds--;
+    const m = Math.floor(totalSeconds / 60);
+    const s = totalSeconds % 60;
+    const el = document.getElementById('countdown');
+    if (el) el.textContent = `${m}:${s.toString().padStart(2,'0')}`;
+  }, 1000);
+
+  // Payment option selection
+  document.querySelectorAll('.payment-option').forEach(opt => {
+    opt.addEventListener('click', function() {
+      document.querySelectorAll('.payment-option').forEach(o => o.classList.remove('selected'));
+      this.classList.add('selected');
+      this.querySelector('input').checked = true;
+    });
+  });
+
+  // Thumb selection
+  document.querySelectorAll('.thumb').forEach(t => {
+    t.addEventListener('click', function() {
+      document.querySelectorAll('.thumb').forEach(th => th.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+
+  // Show mobile CTA
+  if (window.innerWidth <= 900) {
+    document.getElementById('mob-cta').style.display = 'block';
+  }
+</script>
+
+</body>
+</html>
